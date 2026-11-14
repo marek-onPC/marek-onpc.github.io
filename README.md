@@ -29,11 +29,14 @@ I'm always trying to modify and improve the codebase. If I can, I will add new f
 - **<span style="color:green">DONE</span>** ~~Add hot-reloading for the server (during development)~~
 - **<span style="color:green">DONE</span>** ~~Add test coverage reports (server)~~
 - **<span style="color:green">DONE</span>** ~~Create a async logging/history system based on AMQP~~
-- **<span style="color:yellow">IN PROGRESS</span>** Create an API to access logs (created via AMQP events)
-- **<span style="color:blue">PLANNED</span>**  Create a dashboard to view logs (created via AMQP events)
+- **<span style="color:yellow">DONE</span>** ~~Create an API to access logs (created via AMQP events)~~
+- **<span style="color:blue">DONE</span>**  ~~Create a dashboard to view logs (created via AMQP events) (partially done - just basic loading functionality)~~
+- **<span style="color:orange">CANCELED</span>** ~~Add a search engine for the cheat sheets (based on content)~~
+- **<span style="color:blue">PLANNED</span>** Create page builder functionality (client)
+- **<span style="color:blue">PLANNED</span>** Create page builder functionality (server)
 - **<span style="color:blue">PLANNED</span>** Add Github Actions for CI/CD (test flows)
 - **<span style="color:blue">PLANNED</span>** Fully test client codebase
-- **<span style="color:blue">PLANNED</span>** Add a search engine for the cheat sheets (based on content)
+
 
 <br>
 
