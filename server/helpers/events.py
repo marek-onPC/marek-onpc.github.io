@@ -3,7 +3,6 @@ import os
 
 from celery import Celery
 from dotenv import load_dotenv
-from typing_extensions import override
 
 from helpers.db_client import DatabaseClient
 from schemas import EventTypes
@@ -23,35 +22,30 @@ celery: Celery | None = None
 
 
 def send_log_event(
-    event_type: EventTypes, user: str | None, message: str, context: dict | None = None
-): ...
+    event_type: EventTypes,
+    user: str | None,
+    message: str,
+    context: dict | None = None,
+):
+    """
+    This function is sending a async AMQP task 'log event' to store server logs in DB.
+    If FEATURE_ASYNC_LOGGING flag is OFF, no log is send.
+    """
+    now = datetime.datetime.now(datetime.timezone.utc)
+
+    if FEATURE_ASYNC_LOGGING and celery:
+        celery.send_task(
+            EVENT_LOG_EVENT,
+            args=[event_type, message, now.isoformat(), user, context],
+        )
+    else:
+        print("FEATURE_ASYNC_LOGGING flag is OFF, no async task enqueued.")
 
 
 if FEATURE_ASYNC_LOGGING:
     celery = Celery("logger", broker=amqp_url)
 
     # ----- LOG EVENT, asynchronous logging
-    @override
-    def send_log_event(
-        event_type: EventTypes,
-        user: str | None,
-        message: str,
-        context: dict | None = None,
-    ):
-        """
-        This function is sending a async AMQP task 'log event' to store server logs in DB.
-
-        If FEATURE_ASYNC_LOGGING flag is OFF, no log is send.
-        """
-        now = datetime.datetime.now(datetime.timezone.utc)
-
-        if FEATURE_ASYNC_LOGGING:
-            celery.send_task(
-                EVENT_LOG_EVENT,
-                args=[event_type, message, now.isoformat(), user, context],
-            )
-        else:
-            print("FEATURE_ASYNC_LOGGING flag is OFF, no async task enqueued.")
 
     @celery.task(name=EVENT_LOG_EVENT)
     def process_log_event(
