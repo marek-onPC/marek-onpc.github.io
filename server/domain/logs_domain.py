@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 
 from helpers.db_client import DatabaseClient
-from schemas import LogEntry, LogID, MongoPagination
+from schemas import LogEntry, LogID, MongoPagination, EventTypes
 
 load_dotenv()
 
@@ -28,7 +28,7 @@ def get_logs(paginaton: MongoPagination = MongoPagination()) -> list[LogEntry] |
     for entry in result:
         log = LogEntry(
             id=LogID(str(entry.get("_id"))),
-            event_type=entry.get("event_type"),
+            event_type=EventTypes(entry.get("event_type")),
             message=entry.get("message"),
             user=entry.get("user"),
             context=entry.get("context"),

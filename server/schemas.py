@@ -18,6 +18,8 @@ class AllowedGrandTypes(StrEnum):
 class EventTypes(StrEnum):
     LOGIN_OPERATION = "login_operation"
     CHEAT_SHEET_OPERATION = "cheat_sheet_operation"
+    # Deprecated
+    DEPRECATED__LOGIN_OPERATION = "login_attempt"
 
 
 class PasswordAuthentication(BaseModel):
