@@ -1,16 +1,18 @@
 <div class="about">
   <p>
-    <span class="highlight">Hello! I'm Marek</span>, a software engineer with more than four years
-    of professional experience, based in Japan.
+    <span class="highlight">Hello! I'm Marek</span>, a software engineer with more than five years
+    of professional experience working on big-size projects, based in Japan.
   </p>
   <p>
     I am currently working as a <span style="color: #42b883; font-weight: 400"
       >Senior Software Engineer</span
-    >.
+    >, leading a small team.
   </p>
   <p>
-    I specialize in both front-end and back-end development, and I'm also active in the data and
-    DevOps fields. Always eager to learn new technologies, I also enjoy coding for fun after work.
+    I specialize in broad-spectrum software engineering. Always eager to learn new technologies, I also enjoy coding for fun after work.
+  </p>
+  <p>
+    Recently I'm focusing on <span style="color: #42b883; font-weight: 400">experimenting with different AI setups</span>, I want to (finally) fully <span style="color: #42b883; font-weight: 400">cover this page with tests</span>, and I'm thinking (dreaming?) of <span style="color: #42b883; font-weight: 400">creating my own programming language</span> (to better understand how this is all working).
   </p>
   <div class="about__border"></div>
   <p>
@@ -21,7 +23,7 @@
   <p>
     Currently, it’s built with <span style="color: #EC4D29; font-weight: 400">Svelte</span>
     (front-end), <span style="color: #4B8BBE; font-weight: 400">Python</span> with the FastAPI
-    framework (back-end), <span style="color: #4DB33B; font-weight: 400">MongoDB</span> as the
+    framework (back-end - currently most of server features are under feature flag), <span style="color: #4DB33B; font-weight: 400">MongoDB</span> as the
     database, and <span style="color: #FF6600; font-weight: 400">RabbitMQ</span> to handle async operations.<br /> Additionally, it's containerized with
     <span style="color: #0DB7ED; font-weight: 400">Docker</span>, tested with
     <span style="color: #FFE873; font-weight: 400">pytest</span>, and deployed with
