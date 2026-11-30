@@ -10,34 +10,9 @@ I'm always trying to modify and improve the codebase. If I can, I will add new f
     <img src="architecture/login.svg" alt="architecture overview - login flow"/>
 </details>
 <details>
-    <summary><strong>Cheat-sheet flow</strong></summary>
+    <summary><strong>Cheat-sheet flow (deprecated, under feature flag)</strong></summary>
     <img src="architecture/cheat-sheet.svg" alt="architecture overview - cheat-sheet flow"/>
 </details>
-
-<br>
-
-## Development plan, improvements
-
--  **<span style="color:green">DONE</span>** ~~Refactor server codebase, use typed models and schemas, implement linters and formatters (Python)~~
--  **<span style="color:green">DONE</span>** ~~Add cheat sheet/snipped full view modal (client application)~~
--  **<span style="color:green">DONE</span>** ~~Refactor server's databaseconenction class (singleton)~~
--  **<span style="color:green">DONE</span>** ~~Refactor authentication flow (to cover password and refresh token login)~~
--  **<span style="color:green">DONE</span>** ~~Adjust client to reauthenticate with refresh token~~
-- **<span style="color:orange">DONE</span>** ~~Create a full architecture and data flow diagrams~~
-- **<span style="color:blue">PLANNED</span>** Optimise REST API endpoints (reduce number of calls, batch requests)
-- **<span style="color:blue">PLANNED</span>** Create `docker-compose` setup for local development (server, database)
-- **<span style="color:green">DONE</span>** ~~Add hot-reloading for the server (during development)~~
-- **<span style="color:green">DONE</span>** ~~Add test coverage reports (server)~~
-- **<span style="color:green">DONE</span>** ~~Create a async logging/history system based on AMQP~~
-- **<span style="color:yellow">DONE</span>** ~~Create an API to access logs (created via AMQP events)~~
-- **<span style="color:blue">DONE</span>**  ~~Create a dashboard to view logs (created via AMQP events) (partially done - just basic loading functionality)~~
-- **<span style="color:orange">CANCELED</span>** ~~Add a search engine for the cheat sheets (based on content)~~
-- **<span style="color:blue">PLANNED</span>** Create page builder functionality (client)
-- **<span style="color:blue">PLANNED</span>** Create page builder functionality (server)
-- **<span style="color:blue">PLANNED</span>** Add Github Actions for CI/CD (test flows)
-- **<span style="color:blue">PLANNED</span>** Fully test client codebase
-
-
 <br>
 
 ## Docker setup
