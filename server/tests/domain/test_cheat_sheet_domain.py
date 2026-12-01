@@ -104,6 +104,28 @@ def test_get_cheat_sheet(expected_cheat_sheet: CheatSheetSchema) -> None:
 
 
 @pytest.mark.parametrize(
+    "is_published_list, expected_count, expected_title",
+    [
+        pytest.param([True], 1, "Second entry"),
+        pytest.param([False], 1, "First entry"),
+        pytest.param([True, False], 2, "Second entry"),
+        pytest.param(None, 2, "Second entry"),
+    ],
+)
+@mock.patch("domain.cheat_sheet_domain.db_client", mock_collection)
+def test_get_cheat_sheets_with_filters(
+    is_published_list, expected_count, expected_title
+) -> None:
+    result = get_cheat_sheets(is_published__list=is_published_list)
+
+    assert result is not None
+    assert len(result) == expected_count
+    # Verify the content of the first returned item
+    assert result[0].title == expected_title
+    _clear_test_db()
+
+
+@pytest.mark.parametrize(
     "cheat_sheet_to_add",
     [
         UnsavedCheatSheetSchema(
@@ -200,4 +222,24 @@ def test_patch_cheat_sheet(
 
     assert result.acknowledged is True
     assert sheet == expected_result
+    _clear_test_db()
+
+
+@pytest.mark.parametrize(
+    "id_to_delete",
+    [
+        "62edd29215f7ccf1b7a44b86",
+    ],
+)
+@mock.patch("domain.cheat_sheet_domain.db_client", mock_collection)
+def test_delete_cheat_sheet(id_to_delete: str) -> None:
+    # Ensure the record exists before deletion
+    sheet = mock_collection.find_one({"_id": ObjectId(id_to_delete)})
+    assert sheet is not None
+
+    result = delete_cheat_sheet(id_to_delete)
+
+    assert result.acknowledged is True
+    # Verify it is gone from the mock collection
+    assert mock_collection.count_documents({"_id": ObjectId(id_to_delete)}) == 0
     _clear_test_db()
