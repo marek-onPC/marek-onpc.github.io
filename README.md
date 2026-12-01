@@ -15,6 +15,17 @@ I'm always trying to modify and improve the codebase. If I can, I will add new f
 </details>
 <br>
 
+
+## AI agants setup
+
+Ollama + OpenCode + gemma4
+
+AGENTS.md tells the coding agent how I want it to work.
+SPEC.md defines what the project must do.
+ROADMAP.md breaks the work into phases with exit criteria.
+TASKS.md can track the small jobs inside the current phase.
+Skills capture reusable knowledge for a tool or technology.
+
 ## Docker setup
 
 Instal docker via homebrew (this provides everything - the daemon, GUI dashboard, and Docker CLI integration):

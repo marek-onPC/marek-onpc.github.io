@@ -1,0 +1,19 @@
+# Project Rules & Context
+
+## Priciples
+- Follow the DRY priciple (Don't Repeat Yourself) to avoid code duplication and improve maintainability.
+- Follow the KISS principle (Keep It Simple, Stupid) to keep the codebase
+- Working code only, verify before committing. Avoid committing broken code or code that doesn't work as intended.
+- If interpretation is needed, ask for clarification before proceeding. Avoid making assumptions that may lead to incorrect implementations.
+- Touch only what task/prompt requires. Avoid making unrelated changes to the codebase to maintain focus and minimize potential issues.
+- Keep communication direct and concise. Avoid unnecessary verbosity or ambiguity in messages to ensure clear understanding.
+
+## Code changes and proposals
+- When proposing code changes that touches multiple files, walk though those changes file by file, ask for acceptance for each file before proceeding to the next one. Avoid making large, sweeping changes without review to maintain code quality and minimize potential issues.
+- Focus on the task at hand, avoid introducing unrelated changes or features. This helps maintain clarity and ensures that the codebase remains organized and manageable.
+
+## Workflow & Documentation
+- Before starting a new feature, read `ROADMAP.md` for current phase priorities.
+- Check `SPEC.md` for exact API contracts and acceptance criteria before writing code.
+- Never commit secrets or modify `.env` files.
+- Always write unit tests for new features and ensure they pass before merging.
