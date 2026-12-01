@@ -57,7 +57,7 @@ Run those from the `./server` directory.
 `APP_TYPE=fastapi poetry run python -m pytest . -vv`
 
 #### Formatting, types, imports
-`isort . && flake8 . && mypy .`
+`black . && flake8 . && mypy .`
 
 ---
 ### Dockerized server

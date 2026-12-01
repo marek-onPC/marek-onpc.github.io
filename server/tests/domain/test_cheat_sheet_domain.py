@@ -6,10 +6,19 @@ import pytest
 from bson import ObjectId
 from mongomock import Collection
 
-from domain.cheat_sheet_domain import (create_cheat_sheet, get_cheat_sheet,
-                                       get_cheat_sheets, patch_cheat_sheet)
-from schemas import (CheatSheetContent, CheatSheetSchema,
-                     UnsavedCheatSheetSchema, UpdateCheatSheetSchema)
+from domain.cheat_sheet_domain import (
+    create_cheat_sheet,
+    delete_cheat_sheet,
+    get_cheat_sheet,
+    get_cheat_sheets,
+    patch_cheat_sheet,
+)
+from schemas import (
+    CheatSheetContent,
+    CheatSheetSchema,
+    UnsavedCheatSheetSchema,
+    UpdateCheatSheetSchema,
+)
 
 db_name = "DB_NAME"
 db_name = "DB_COLL"
@@ -183,7 +192,6 @@ def test_patch_cheat_sheet(
     before_update: dict,
     expected_result: dict,
 ) -> None:
-
     sheet = mock_collection.find_one({"_id": ObjectId(id_to_update)})
     assert sheet == before_update
 

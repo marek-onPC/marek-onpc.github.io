@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 
 from helpers.db_client import DatabaseClient
-from schemas import LogEntry, LogID, MongoPagination, EventTypes
+from schemas import EventTypes, LogEntry, LogID, MongoPagination
 
 load_dotenv()
 
