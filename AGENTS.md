@@ -7,6 +7,7 @@
 - If interpretation is needed, ask for clarification before proceeding. Avoid making assumptions that may lead to incorrect implementations.
 - Touch only what task/prompt requires. Avoid making unrelated changes to the codebase to maintain focus and minimize potential issues.
 - Keep communication direct and concise. Avoid unnecessary verbosity or ambiguity in messages to ensure clear understanding.
+- Do not use emojis in code comments, commit messages, or documentation. Avoid using emojis to maintain a professional and clear communication style.
 
 ## Code changes and proposals
 - When proposing code changes that touches multiple files, walk though those changes file by file, ask for acceptance for each file before proceeding to the next one. Avoid making large, sweeping changes without review to maintain code quality and minimize potential issues.
