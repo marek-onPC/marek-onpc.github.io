@@ -213,3 +213,26 @@ def test_login_via_refresh_token(
     decoded_jwt = authentication.decode_jwt(result.access_token)
 
     assert decoded_jwt == expected_username
+
+
+@pytest.mark.parametrize(
+    "nonexistent_user",
+    [
+        "no_user@test.com",
+        "another.fake@domain.com",
+    ],
+)
+@mock.patch("domain.login_domain.db_client", mock_collection)
+def test_refresh_token_flow_invalid_user(nonexistent_user: str) -> None:
+    fake_refresh = authentication.encode_jwt(Username(nonexistent_user)).refresh_token
+
+    auth = RefreshTokenAuthentication(
+        grant_type=AllowedGrandTypes.REFRESH_TOKEN,
+        refresh_token=fake_refresh,
+    )
+
+    with pytest.raises(HTTPException) as excinfo:
+        get_token(auth)
+
+    assert excinfo.value.status_code == 401
+    assert excinfo.value.detail == "Wrong user"
