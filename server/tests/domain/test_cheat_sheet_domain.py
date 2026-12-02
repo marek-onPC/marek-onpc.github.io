@@ -243,3 +243,11 @@ def test_delete_cheat_sheet(id_to_delete: str) -> None:
     # Verify it is gone from the mock collection
     assert mock_collection.count_documents({"_id": ObjectId(id_to_delete)}) == 0
     _clear_test_db()
+
+
+@mock.patch("domain.cheat_sheet_domain.db_client", mock_collection)
+def test_get_cheat_sheet_returns_none_when_not_found():
+    """Ensure get_cheat_sheet returns None when the DB find_one operation returns None."""
+    result = get_cheat_sheet("62edd29215f7ccf1b7a44b99")
+
+    assert result is None

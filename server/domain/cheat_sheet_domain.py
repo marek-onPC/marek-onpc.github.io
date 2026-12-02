@@ -1,5 +1,5 @@
 import os
-from typing import Literal, Optional
+from typing import Literal, Optional, Any
 
 from bson.objectid import ObjectId
 from dotenv import load_dotenv
@@ -35,7 +35,7 @@ def _serialize_cards(cards: list[CheatSheetContent]) -> list[dict]:
 
 def _fiters_to_bson(
     is_published__list: Optional[list[Literal[True, False]]] = None
-) -> dict:
+) -> dict[str, Any]:
     bson_filters = []
 
     if is_published__list:
@@ -55,9 +55,6 @@ def get_cheat_sheets(
     cheat_sheets = []
 
     result = db_client.find(filters)
-
-    if result is None:
-        return None
 
     for entry in result:
         cheat_sheet = CheatSheetSchema(

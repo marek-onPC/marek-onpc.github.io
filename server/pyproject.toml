@@ -37,6 +37,9 @@ plugins = ["pydantic.mypy"]
 [tool.pytest.ini_options]
 addopts = "--cov=. --cov-report term --cov-fail-under 95"
 
+[tool.coverage.report]
+show_missing = true    # <‑‑ this is the key
+
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
