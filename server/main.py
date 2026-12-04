@@ -17,7 +17,7 @@ origins = ["https://marek-onpc.github.io", "http://localhost:3000"]
 
 FEATURE_ASYNC_LOGGING = os.environ.get("FEATURE_ASYNC_LOGGING", "False") == "True"
 
-if os.environ.get("APP_TYPE") == "celery":
+if os.environ.get("APP_TYPE") == "celery":  # pragma: no cover
     if FEATURE_ASYNC_LOGGING:
         celery
     else:
