@@ -72,6 +72,47 @@ def test_login(
     )
 
 
+@mock.patch("domain.login_domain.get_token")
+@mock.patch("view.login_view.send_log_event")
+def test_login__domain_error(
+    mock_send_log_event: MagicMock, mock_domain_login: MagicMock
+) -> None:
+    error = RuntimeError("Invalid credentials")
+    mock_domain_login.side_effect = error
+
+    with pytest.raises(RuntimeError, match="Invalid credentials") as exc_info:
+        client.post(
+            "/api/login",
+            json={
+                "grant_type": "password",
+                "username": "user@test.com",
+                "password": "password",
+            },
+        )
+
+    assert exc_info.value is error
+    mock_send_log_event.assert_has_calls(
+        [
+            mock.call(
+                event_type=EventTypes.LOGIN_OPERATION,
+                message="Login attempt via password",
+                user="user@test.com",
+                context={"status": "started", "grant_type": "password"},
+            ),
+            mock.call(
+                event_type=EventTypes.LOGIN_OPERATION,
+                message="Login attempt via password",
+                user="user@test.com",
+                context={
+                    "status": "failed",
+                    "grant_type": "password",
+                    "error": "Invalid credentials",
+                },
+            ),
+        ]
+    )
+
+
 @pytest.mark.parametrize(
     "payload, expected_error",
     [
