@@ -12,11 +12,11 @@
     I specialize in broad-spectrum software engineering. Always eager to learn new technologies, I also enjoy coding for fun after work.
   </p>
   <p>
-    Recently I'm focusing on <span style="color: #42b883; font-weight: 400">experimenting with different AI setups</span>, I want to (finally) fully <span style="color: #42b883; font-weight: 400">cover this page with tests</span>, and I'm thinking (dreaming?) of <span style="color: #42b883; font-weight: 400">creating my own programming language</span> (to better understand how this is all working).
+    Recently I'm focusing on <span style="color: #42b883; font-weight: 400">experimenting with different AI setups</span>, I want to (finally) fully <span style="color: #42b883; font-weight: 400">cover this site with tests</span>, and I'm thinking (dreaming?) of <span style="color: #42b883; font-weight: 400">creating my own programming language</span> (to better understand how this is all working).
   </p>
   <div class="about__border"></div>
   <p>
-    <span class="highlight">This page</span> serves as my playground for learning and testing different
+    <span class="highlight">This site</span> serves as my playground for learning and testing different
     technologies.
   </p>
   <p>It has been rewritten a couple of times over the past few years.</p>
