@@ -6,25 +6,25 @@ from dotenv import load_dotenv
 
 from helpers.db_client import DatabaseClient
 from schemas import (
-    CheatSheetContent,
-    CheatSheetID,
-    CheatSheetSchema,
+    NoteContent,
+    NoteID,
+    NoteSchema,
     MongoDelete,
     MongoInsert,
     MongoUpdate,
-    UnsavedCheatSheetSchema,
-    UpdateCheatSheetSchema,
+    UnsavedNoteSchema,
+    UpdateNoteSchema,
 )
 
 load_dotenv()
 
 db_uri = os.environ["DB_URI"]
 db_name = os.environ["DB_NAME"]
-db_collection_name = os.environ["DB_COLL_CHEAT_SHEETS"]
+db_collection_name = os.environ["DB_COLL_NOTES"]
 db_client = DatabaseClient(db_uri, db_name).connection()[db_collection_name]
 
 
-def _serialize_cards(cards: list[CheatSheetContent]) -> list[dict]:
+def _serialize_cards(cards: list[NoteContent]) -> list[dict]:
     serialized = []
 
     for card in cards:
@@ -48,72 +48,68 @@ def _fiters_to_bson(
         return {}
 
 
-def get_cheat_sheets(
+def get_notes(
     is_published__list: Optional[list[Literal[True, False]]] = None
-) -> list[CheatSheetSchema] | None:
+) -> list[NoteSchema] | None:
     filters = _fiters_to_bson(is_published__list=is_published__list)
-    cheat_sheets = []
+    notes = []
 
     result = db_client.find(filters)
 
     for entry in result:
-        cheat_sheet = CheatSheetSchema(
-            id=CheatSheetID(str(entry.get("_id"))),
+        note = NoteSchema(
+            id=NoteID(str(entry.get("_id"))),
             cards=entry.get("cards", None),
             title=entry.get("title"),
             language=entry.get("language", None),
             is_published=entry.get("is_published", None),
         )
 
-        cheat_sheets.append(cheat_sheet)
+        notes.append(note)
 
-    cheat_sheets.reverse()
+    notes.reverse()
 
-    return cheat_sheets
+    return notes
 
 
-def get_cheat_sheet(cheat_sheet_id: CheatSheetID) -> CheatSheetSchema | None:
-    result = db_client.find_one({"_id": ObjectId(cheat_sheet_id)})
+def get_note(note_id: NoteID) -> NoteSchema | None:
+    result = db_client.find_one({"_id": ObjectId(note_id)})
 
     if result is None:
         return None
 
-    cheat_sheet = CheatSheetSchema(
-        id=CheatSheetID(str(result.get("_id"))),
+    note = NoteSchema(
+        id=NoteID(str(result.get("_id"))),
         cards=result.get("cards", None),
         title=result.get("title"),
         language=result.get("language", None),
         is_published=result.get("is_published", None),
     )
 
-    return cheat_sheet
+    return note
 
 
-def create_cheat_sheet(cheat_sheet_data: UnsavedCheatSheetSchema) -> MongoInsert:
+def create_note(note_data: UnsavedNoteSchema) -> MongoInsert:
     inserted = db_client.insert_one(
         {
-            "title": cheat_sheet_data.title,
-            "language": cheat_sheet_data.language,
-            "is_published": cheat_sheet_data.is_published,
+            "title": note_data.title,
+            "language": note_data.language,
+            "is_published": note_data.is_published,
         },
     )
 
     return MongoInsert(id=str(inserted.inserted_id))
 
 
-def patch_cheat_sheet(id: str, cheat_sheet_data: UpdateCheatSheetSchema) -> MongoUpdate:
+def patch_note(id: str, note_data: UpdateNoteSchema) -> MongoUpdate:
     result = db_client.update_one(
         {"_id": ObjectId(id)},
         {
             "$set": {
-                "title": cheat_sheet_data.title,
-                "language": cheat_sheet_data.language,
-                "cards": (
-                    _serialize_cards(cheat_sheet_data.cards)
-                    if cheat_sheet_data.cards
-                    else []
-                ),
-                "is_published": cheat_sheet_data.is_published,
+                "title": note_data.title,
+                "language": note_data.language,
+                "cards": (_serialize_cards(note_data.cards) if note_data.cards else []),
+                "is_published": note_data.is_published,
             }
         },
     )
@@ -121,7 +117,7 @@ def patch_cheat_sheet(id: str, cheat_sheet_data: UpdateCheatSheetSchema) -> Mong
     return MongoUpdate(acknowledged=result.acknowledged)
 
 
-def delete_cheat_sheet(id: str) -> MongoDelete:
+def delete_note(id: str) -> MongoDelete:
     result = db_client.delete_one({"_id": ObjectId(id)})
 
     return MongoDelete(acknowledged=result.acknowledged)

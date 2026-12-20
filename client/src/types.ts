@@ -49,31 +49,31 @@ export type IconSet = {
   color: string;
 };
 
-export type CheatSheetContent = {
+export type NoteContent = {
   subtitle: string;
   content: string;
 };
 
-export interface UnsavedCheatSheetType {
+export interface UnsavedNoteType {
   title: string;
   language?: string;
   is_published: boolean;
 }
 
-export interface SavedCheatSheetResponseType {
+export interface SavedNoteResponseType {
   id: string;
 }
 
-export interface UpdateCheatSheetType extends UnsavedCheatSheetType {
-  cards?: Array<CheatSheetContent>;
+export interface UpdateNoteType extends UnsavedNoteType {
+  cards?: Array<NoteContent>;
 }
 
-export interface CheatSheetCardType extends UnsavedCheatSheetType {
+export interface NoteCardType extends UnsavedNoteType {
   id: string;
 }
 
-export interface CheatSheetWithContentType extends CheatSheetCardType {
-  cards?: Array<CheatSheetContent>;
+export interface NoteWithContentType extends NoteCardType {
+  cards?: Array<NoteContent>;
 }
 
 export enum HTTPMethods {
@@ -89,7 +89,8 @@ export type GetFilters = {
 
 export enum EventTypes {
   LOGIN_OPERATION = 'login_operation',
-  CHEAT_SHEET_OPERATION = 'cheat_sheet_operation'
+  NOTE_OPERATION = 'note_operation',
+  LEGACY_NOTE_OPERATION = 'cheat_sheet_operation'
 }
 
 export interface LogEntry {

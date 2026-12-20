@@ -1,9 +1,9 @@
 import {
   HTTPMethods,
   type GetFilters,
-  type SavedCheatSheetResponseType,
-  type UnsavedCheatSheetType,
-  type UpdateCheatSheetType
+  type SavedNoteResponseType,
+  type UnsavedNoteType,
+  type UpdateNoteType
 } from '../types';
 import { PUBLIC_APP_SERVER } from '$env/static/public';
 
@@ -74,9 +74,7 @@ const fetchClientGet = async (
   const queryString =
     queryParams !== undefined
       ? new URLSearchParams(
-          Object.fromEntries(
-            Object.entries(queryParams).map(([k, v]) => [k, String(v)])
-          )
+          Object.fromEntries(Object.entries(queryParams).map(([k, v]) => [k, String(v)]))
         ).toString()
       : filters
         ? _filter_serializer(filters).toString()
@@ -106,7 +104,7 @@ const fetchClientGet = async (
 const fetchClientPost = async (
   url: string,
   token: string,
-  payload: UnsavedCheatSheetType
+  payload: UnsavedNoteType
 ): Promise<{ status: number; id: string }> => {
   const response = await fetch(`${PUBLIC_APP_SERVER}/api${url}`, {
     method: HTTPMethods.POST,
@@ -120,7 +118,7 @@ const fetchClientPost = async (
       throw new Error(data.statusText);
     }
     const responseStatus = data.status;
-    const responseData = (await data.json()) as SavedCheatSheetResponseType;
+    const responseData = (await data.json()) as SavedNoteResponseType;
 
     return {
       status: responseStatus,
@@ -134,7 +132,7 @@ const fetchClientPost = async (
 const fetchClientPatch = async (
   url: string,
   token: string,
-  payload: UpdateCheatSheetType
+  payload: UpdateNoteType
 ): Promise<any> => {
   const response = await fetch(`${PUBLIC_APP_SERVER}/api${url}`, {
     method: HTTPMethods.PATCH,

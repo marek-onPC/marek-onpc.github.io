@@ -5,9 +5,9 @@
 
   export let data;
 
-  const URL = '/about|/sheets';
+  const URL = '/about|/notes';
   let isNavDisabled = !data.url.match(URL) ? true : false;
-  let isAuthenticated: boolean = false
+  let isAuthenticated: boolean = false;
 
   $: data.url &&
     setTimeout(() => {
@@ -15,7 +15,7 @@
     }, 125);
 
   onMount(() => {
-    isAuthenticated = !!$sessionToken.accessToken || $sessionToken.expiry > new Date()
+    isAuthenticated = !!$sessionToken.accessToken || $sessionToken.expiry > new Date();
   });
 </script>
 
@@ -24,13 +24,13 @@
 </svelte:head>
 
 <div class="layout">
-  <div class={`${!isNavDisabled ? 'cheat-sheets' : 'home'}`}>
+  <div class={`${!isNavDisabled ? 'notes' : 'home'}`}>
     <nav
       class={`navigation ${!data.url.match(URL) ? '--faded' : ''} ${isNavDisabled ? '--disabled' : ''}`}
     >
       <a class="button navigation__button" href="/">Home</a>
       {#if isAuthenticated}
-        <a class="button navigation__button" href="/sheets">Cheat sheets</a>
+        <a class="button navigation__button" href="/notes">Notes</a>
       {/if}
       <a class="button navigation__button" href="/about">About</a>
     </nav>
@@ -59,7 +59,7 @@
     overflow: hidden;
   }
 
-  .cheat-sheets {
+  .notes {
     display: flex;
     flex-direction: column;
     width: calc(100% - 20px);

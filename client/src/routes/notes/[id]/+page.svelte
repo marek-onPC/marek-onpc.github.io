@@ -2,7 +2,7 @@
   import { page } from '$app/stores';
   import { fetchClientGet } from '$lib/fetchClient';
   import { onMount } from 'svelte';
-  import type { CheatSheetContent, CheatSheetWithContentType } from '../../../types.js';
+  import type { NoteContent, NoteWithContentType } from '../../../types.js';
   import Loader from '../../../components/Loader.svelte';
 
   // Prism
@@ -21,68 +21,64 @@
   import 'prismjs/components/prism-go.js';
   import 'prismjs/components/prism-java.js';
   import 'prism-svelte';
-  import FullCheatSheet from '../../../components/FullCheatSheet.svelte';
+  import FullNote from '../../../components/FullNote.svelte';
   import { isSafari, sessionToken } from '../../../stores.js';
 
-  const cheatSheetId = $page.params.id;
-  let cheatSheetData: CheatSheetWithContentType;
+  const noteId = $page.params.id;
+  let noteData: NoteWithContentType;
   let language: string = 'markup';
-  let showFullCheatSheet: boolean = false;
-  let fullCheatSheetData: CheatSheetContent = { subtitle: '', content: '' };
+  let showFullNote: boolean = false;
+  let fullNoteData: NoteContent = { subtitle: '', content: '' };
 
-  const loadCheatSheet = async () => {
+  const loadNote = async () => {
     try {
-      const cheatSheet = await fetchClientGet(
-        `/cheat_sheets/${cheatSheetId}`,
-        $sessionToken.accessToken
-      );
-      cheatSheetData = cheatSheet.data as CheatSheetWithContentType;
-      language = cheatSheetData.language ? cheatSheetData.language : 'markup';
+      const note = await fetchClientGet(`/notes/${noteId}`, $sessionToken.accessToken);
+      noteData = note.data as NoteWithContentType;
+      language = noteData.language ? noteData.language : 'markup';
     } catch (e) {
       console.log(e);
     }
   };
 
-  const openFullCheatSheetModal = ({ subtitle, content }: CheatSheetContent) => {
-    fullCheatSheetData = {
+  const openFullNoteModal = ({ subtitle, content }: NoteContent) => {
+    fullNoteData = {
       subtitle,
       content
     };
-    showFullCheatSheet = true;
+    showFullNote = true;
     document.body.classList.add('--no-scroll');
   };
 
-  const closeFullCheatSheetModal = () => {
-    fullCheatSheetData = {
+  const closeFullNoteModal = () => {
+    fullNoteData = {
       subtitle: '',
       content: ''
     };
-    showFullCheatSheet = false;
+    showFullNote = false;
     document.body.classList.remove('--no-scroll');
   };
 
   onMount(async () => {
-    await loadCheatSheet();
-    console.log(isSafari)
+    await loadNote();
+    console.log(isSafari);
   });
 </script>
 
 <div class="sheet__page">
-  {#if cheatSheetData}
+  {#if noteData}
     <h1 class="sheet__title">
-      {cheatSheetData.title}
+      {noteData.title}
     </h1>
-    {#if cheatSheetData.cards}
+    {#if noteData.cards}
       <div class="sheet__cards">
-        {#each cheatSheetData.cards as card}
+        {#each noteData.cards as card}
           <div class="sheet__card-wrapper">
             <div class="sheet__card-title">
               <h3>{card.subtitle}</h3>
               <button
                 class={`button sheet__card-button ${$isSafari ? '--safari' : ''}`}
                 on:click={() =>
-                  openFullCheatSheetModal({ subtitle: card.subtitle, content: card.content })}
-                >❏</button
+                  openFullNoteModal({ subtitle: card.subtitle, content: card.content })}>❏</button
               >
             </div>
 
@@ -92,12 +88,12 @@
           </div>
         {/each}
       </div>
-      {#if showFullCheatSheet}
-        <FullCheatSheet
-          title={fullCheatSheetData.subtitle}
-          content={fullCheatSheetData.content}
+      {#if showFullNote}
+        <FullNote
+          title={fullNoteData.subtitle}
+          content={fullNoteData.content}
           {language}
-          closeCallback={closeFullCheatSheetModal}
+          closeCallback={closeFullNoteModal}
         />
       {/if}
     {/if}

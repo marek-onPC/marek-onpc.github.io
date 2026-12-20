@@ -1,6 +1,6 @@
 # marek_onpc.github.io
 ## Description
-This repository contains a codebase for my personal project, a web application for managing cheat sheets, code snippets, and other useful information. The application consists of a backend server built with Python + FastAPI and a frontend client developed using SvelteKit (SPA).
+This repository contains a codebase for my personal project, a web application for managing notes, code snippets, and other useful information. The application consists of a backend server built with Python + FastAPI and a frontend client developed using SvelteKit (SPA).
 
 I'm always trying to modify and improve the codebase. If I can, I will add new features, fix bugs, or refactor existing code to make it cleaner and more efficient. It serves as a personal project to enhance my skills in web development and software engineering - a programming playground.
 
@@ -11,7 +11,7 @@ I'm always trying to modify and improve the codebase. If I can, I will add new f
 </details>
 <details>
     <summary><strong>Cheat-sheet flow (deprecated, under feature flag)</strong></summary>
-    <img src="architecture/cheat-sheet.svg" alt="architecture overview - cheat-sheet flow"/>
+    <img src="architecture/note.svg" alt="architecture overview - note flow"/>
 </details>
 <br>
 

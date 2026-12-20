@@ -38,12 +38,12 @@
     }
   ];
 
-  let mounted: boolean  = false;
-  let isAuthenticated: boolean = false
+  let mounted: boolean = false;
+  let isAuthenticated: boolean = false;
 
   onMount(() => {
     mounted = true;
-    isAuthenticated = !!$sessionToken.accessToken || $sessionToken.expiry > new Date()
+    isAuthenticated = !!$sessionToken.accessToken || $sessionToken.expiry > new Date();
   });
 
   onDestroy(() => {
@@ -76,7 +76,7 @@
       </div>
       <div transition:fade={{ delay: 750 }} class="content__right">
         {#if isAuthenticated}
-          <a href="/sheets" class="button">Cheat sheets</a>
+          <a href="/notes" class="button">Notes</a>
         {/if}
         <a href="/about" class="button">About</a>
         <a href="https://github.com/marek-onPC" target="_blank" class="button"

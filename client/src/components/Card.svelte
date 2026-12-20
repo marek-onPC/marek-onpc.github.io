@@ -1,14 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { CheatSheetCardType } from '../types';
+  import type { NoteCardType } from '../types';
 
-  export let cheatSheetData: CheatSheetCardType;
+  export let noteData: NoteCardType;
   export let showShowStatus: boolean = false;
 
   let title: string;
 
   onMount(() => {
-    title = cheatSheetData.title;
+    title = noteData.title;
 
     if (title.length > 25) {
       title = title.slice(0, 25);
@@ -17,14 +17,14 @@
   });
 </script>
 
-<div class="card" title={cheatSheetData.title !== title ? cheatSheetData.title : ''}>
+<div class="card" title={noteData.title !== title ? noteData.title : ''}>
   <h4 class="card__title">{title}</h4>
   {#if showShowStatus}
-    <p class="card__publish">{cheatSheetData.is_published ? 'Published' : 'Draft'}</p>
+    <p class="card__publish">{noteData.is_published ? 'Published' : 'Draft'}</p>
   {/if}
   <div class="card__lang">
     <p class="card__lang-heading">Language:</p>
-    <p class="card__lang-type">{cheatSheetData.language ? cheatSheetData.language : 'None'}</p>
+    <p class="card__lang-type">{noteData.language ? noteData.language : 'None'}</p>
   </div>
 </div>
 

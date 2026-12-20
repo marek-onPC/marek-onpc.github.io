@@ -1,31 +1,31 @@
 <script lang="ts">
   import { fetchClientGet, fetchClientGetWithoutToken } from '$lib/fetchClient';
   import { onMount } from 'svelte';
-  import type { CheatSheetWithContentType } from '../../types';
+  import type { NoteWithContentType } from '../../types';
   import Card from '../../components/Card.svelte';
   import Loader from '../../components/Loader.svelte';
   import { slide } from 'svelte/transition';
   import { sessionToken } from '../../stores';
 
-  let cheatSheetsData: Array<CheatSheetWithContentType>;
+  let notesData: Array<NoteWithContentType>;
   let isLongLoading = false;
 
-  const loadCheatSheets = async () => {
+  const loadNotes = async () => {
     try {
-      const raw = await fetchClientGetWithoutToken('/cheat_sheets');
-      cheatSheetsData = raw.data as Array<CheatSheetWithContentType>;
+      const raw = await fetchClientGetWithoutToken('/notes');
+      notesData = raw.data as Array<NoteWithContentType>;
       isLongLoading = false;
     } catch (e) {
       console.log(e);
     }
   };
 
-  const loadAllCheatSheets = async () => {
+  const loadAllNotes = async () => {
     try {
-      const raw = await fetchClientGet('/cheat_sheets', $sessionToken.accessToken, {
+      const raw = await fetchClientGet('/notes', $sessionToken.accessToken, {
         is_published__list: [true, false]
       });
-      cheatSheetsData = raw.data as Array<CheatSheetWithContentType>;
+      notesData = raw.data as Array<NoteWithContentType>;
       isLongLoading = false;
     } catch (e) {
       console.log(e);
@@ -33,7 +33,7 @@
   };
 
   const checkLoading = () => {
-    if (cheatSheetsData) {
+    if (notesData) {
       isLongLoading = false;
     } else {
       isLongLoading = true;
@@ -42,9 +42,9 @@
 
   onMount(() => {
     if (!$sessionToken.accessToken || $sessionToken.expiry < new Date()) {
-      loadCheatSheets();
+      loadNotes();
     } else {
-      loadAllCheatSheets();
+      loadAllNotes();
     }
     setTimeout(() => {
       checkLoading();
@@ -67,9 +67,9 @@
 {/if}
 
 <div class="sheets__list">
-  {#if cheatSheetsData}
-    {#each cheatSheetsData as card}
-      <a href={`/sheets/${card.id}`}><Card cheatSheetData={card} /></a>
+  {#if notesData}
+    {#each notesData as card}
+      <a href={`/notes/${card.id}`}><Card noteData={card} /></a>
     {/each}
   {:else}
     <Loader />
@@ -77,7 +77,7 @@
 </div>
 
 <style lang="scss">
-  .sheets {
+  .notes {
     &__description {
       font-size: 18px;
       font-weight: 300;

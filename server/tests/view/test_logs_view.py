@@ -19,7 +19,7 @@ def test_get_logs_success(mock_get_logs: MagicMock):
     mock_get_logs.return_value = [
         LogEntry(
             id=LogID("1"),
-            event_type=EventTypes.CHEAT_SHEET_OPERATION,
+            event_type=EventTypes.NOTE_OPERATION,
             message="Log 1",
             context={"timestamp": "2023-01-01T00:00:00Z"},
             timestamp="2023-01-01T00:00:00Z",
@@ -44,7 +44,7 @@ def test_get_logs_success(mock_get_logs: MagicMock):
     assert response.json() == [
         {
             "id": "1",
-            "event_type": "cheat_sheet_operation",
+            "event_type": "note_operation",
             "message": "Log 1",
             "context": {"timestamp": "2023-01-01T00:00:00Z"},
             "user": None,

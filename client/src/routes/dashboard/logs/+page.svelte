@@ -15,21 +15,15 @@
   let offset = 0;
 
   const loadLogs = async (skip: number, limit: number): Promise<LogEntry[]> => {
-    const raw = await fetchClientGet(
-      '/logs',
-      $sessionToken.accessToken,
-      {},
-      { skip, limit }
-    );
+    const raw = await fetchClientGet('/logs', $sessionToken.accessToken, {}, { skip, limit });
     return (raw.data as LogEntry[] | null) ?? [];
   };
 
   const loadMoreLogs = async (): Promise<void> => {
-    if (isLoadingMore || !hasMore)
-    {
+    if (isLoadingMore || !hasMore) {
       return;
     }
-  
+
     try {
       isLoadingMore = true;
 
@@ -75,15 +69,14 @@
   {:else}
     <div class="logs-page__list" bind:this={listEl}>
       {#each logsData as log (log.id)}
-        <p class="logs-page__line"><strong>[{new Date(log.timestamp).toLocaleString()}]</strong> ({log.user ? log.user : ''}) {log.event_type}: {log.message}</p>
+        <p class="logs-page__line">
+          <strong>[{new Date(log.timestamp).toLocaleString()}]</strong> ({log.user ? log.user : ''}) {log.event_type}:
+          {log.message}
+        </p>
       {/each}
     </div>
     {#if hasMore}
-      <button
-        class="button logs-page__load-more"
-        on:click={loadMoreLogs}
-        disabled={isLoadingMore}
-      >
+      <button class="button logs-page__load-more" on:click={loadMoreLogs} disabled={isLoadingMore}>
         {#if isLoadingMore}
           <Loader isSmall={true} isWhite={true} />
         {:else}
@@ -116,7 +109,8 @@
       margin-bottom: 0.5rem;
       font-size: 14px;
       color: #444;
-      font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, "Courier New", monospace;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'Courier New',
+        monospace;
     }
 
     &__load-more {

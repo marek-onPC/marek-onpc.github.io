@@ -8,26 +8,26 @@
   import Modal from '../../components/Modal.svelte';
   import { AuthGrantType, type AuthToken, type AuthTokenResponse } from '../../types';
 
-  let isLoadingNewCheatSheet: boolean = false;
+  let isLoadingNewNote: boolean = false;
   let isError: boolean = false;
   let hasTokenExpired: boolean = false;
   let checkTokenValidityInterval: number;
 
-  const createNewCheatSheet = async () => {
+  const createNewNote = async () => {
     try {
-      isLoadingNewCheatSheet = true;
+      isLoadingNewNote = true;
       isError = false;
 
-      const newCheatSheetID = await fetchClientPost('/cheat_sheets', $sessionToken.accessToken, {
-        title: 'New cheat sheet',
+      const newNoteID = await fetchClientPost('/notes', $sessionToken.accessToken, {
+        title: 'New note',
         is_published: false
       });
-      goto(`/dashboard/cs-edit/${newCheatSheetID.id}`);
+      goto(`/dashboard/notes/${newNoteID.id}`);
     } catch (error) {
-      isLoadingNewCheatSheet = false;
+      isLoadingNewNote = false;
       isError = true;
     }
-    isLoadingNewCheatSheet = false;
+    isLoadingNewNote = false;
   };
 
   const refreshTokenLogin = async () => {
@@ -94,16 +94,16 @@
     <nav class="navigation">
       <button
         class="button navigation__button"
-        on:click={createNewCheatSheet}
-        disabled={isLoadingNewCheatSheet}
+        on:click={createNewNote}
+        disabled={isLoadingNewNote}
       >
-        {#if isLoadingNewCheatSheet}
+        {#if isLoadingNewNote}
           <Loader isSmall={true} isWhite={true} />
         {:else}
           Create new
         {/if}
       </button>
-      <a class="button navigation__button" href="/dashboard">All sheets</a>
+      <a class="button navigation__button" href="/dashboard">All notes</a>
       <a class="button navigation__button" href="/dashboard/logs">Logs</a>
       <button class="button navigation__button" on:click={logoutHandler}>Logout</button>
     </nav>

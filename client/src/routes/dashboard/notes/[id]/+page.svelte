@@ -3,7 +3,7 @@
   import { fetchClientDelete, fetchClientGet, fetchClientPatch } from '$lib/fetchClient';
   import { onMount } from 'svelte';
   import { isSafari, sessionToken } from '../../../../stores';
-  import type { CheatSheetWithContentType } from '../../../../types.js';
+  import type { NoteWithContentType } from '../../../../types.js';
   import Loader from '../../../../components/Loader.svelte';
   import Modal from '../../../../components/Modal.svelte';
   import { goto } from '$app/navigation';
@@ -11,42 +11,39 @@
   import { switchPlaces } from '$lib/arrays';
   import { flip } from 'svelte/animate';
 
-  const cheatSheetId = $page.params.id;
+  const noteId = $page.params.id;
   let isOpenedDeleteModal: boolean = false;
   let isDeleted: boolean = false;
-  let initCheatSheetData: CheatSheetWithContentType;
-  let updatedCheatSheetData: CheatSheetWithContentType;
+  let initNoteData: NoteWithContentType;
+  let updatedNoteData: NoteWithContentType;
 
-  const loadCheatSheet = async () => {
+  const loadNote = async () => {
     try {
-      const cheetSheet = await fetchClientGet(
-        `/cheat_sheets/${cheatSheetId}`,
-        $sessionToken.accessToken
-      );
-      initCheatSheetData = cheetSheet.data as CheatSheetWithContentType;
-      updatedCheatSheetData = structuredClone(initCheatSheetData);
+      const note = await fetchClientGet(`/notes/${noteId}`, $sessionToken.accessToken);
+      initNoteData = note.data as NoteWithContentType;
+      updatedNoteData = structuredClone(initNoteData);
     } catch (e) {
       console.log(e);
     }
   };
 
-  const updateCheatSheet = async () => {
+  const updateNote = async () => {
     try {
-      await fetchClientPatch(`/cheat_sheets/${cheatSheetId}`, $sessionToken.accessToken, {
-        title: updatedCheatSheetData.title,
-        language: updatedCheatSheetData.language,
-        is_published: updatedCheatSheetData.is_published,
-        cards: updatedCheatSheetData.cards
+      await fetchClientPatch(`/notes/${noteId}`, $sessionToken.accessToken, {
+        title: updatedNoteData.title,
+        language: updatedNoteData.language,
+        is_published: updatedNoteData.is_published,
+        cards: updatedNoteData.cards
       });
-      initCheatSheetData = structuredClone(updatedCheatSheetData);
+      initNoteData = structuredClone(updatedNoteData);
     } catch (e) {
       console.log(e);
     }
   };
 
-  const deleteCheatSheet = async () => {
+  const deleteNote = async () => {
     try {
-      await fetchClientDelete(`/cheat_sheets/${cheatSheetId}`, $sessionToken.accessToken);
+      await fetchClientDelete(`/notes/${noteId}`, $sessionToken.accessToken);
       isDeleted = true;
       isOpenedDeleteModal = false;
       goto('/dashboard');
@@ -55,22 +52,19 @@
     }
   };
 
-  const addCheatSheetCard = async () => {
-    !updatedCheatSheetData.cards
-      ? (updatedCheatSheetData.cards = [{ subtitle: '', content: '' }])
-      : (updatedCheatSheetData.cards = [
-          ...updatedCheatSheetData.cards,
-          { subtitle: '', content: '' }
-        ]);
+  const addNoteCard = async () => {
+    !updatedNoteData.cards
+      ? (updatedNoteData.cards = [{ subtitle: '', content: '' }])
+      : (updatedNoteData.cards = [...updatedNoteData.cards, { subtitle: '', content: '' }]);
   };
 
-  const removeCheatSheetCard = async (indexToRemove: number) => {
-    if (updatedCheatSheetData.cards) {
-      const afterRemoval = updatedCheatSheetData.cards.filter((_, index) => {
+  const removeNoteCard = async (indexToRemove: number) => {
+    if (updatedNoteData.cards) {
+      const afterRemoval = updatedNoteData.cards.filter((_, index) => {
         return index !== indexToRemove;
       });
 
-      updatedCheatSheetData.cards = [...afterRemoval];
+      updatedNoteData.cards = [...afterRemoval];
 
       const focusedElement = document.activeElement as HTMLElement | null;
       if (focusedElement) {
@@ -80,7 +74,7 @@
   };
 
   onMount(() => {
-    loadCheatSheet();
+    loadNote();
   });
 </script>
 
@@ -88,19 +82,14 @@
   {#if isOpenedDeleteModal}
     <Modal
       bind:isOpened={isOpenedDeleteModal}
-      text={`Would you like to delete ${updatedCheatSheetData.title} cheat sheet?`}
-      callback={deleteCheatSheet}
+      text={`Would you like to delete ${updatedNoteData.title} note?`}
+      callback={deleteNote}
     />
   {/if}
-  {#if initCheatSheetData && !isDeleted}
+  {#if initNoteData && !isDeleted}
     <div class="update__header">
       <div class="update__title-wrapper">
-        <input
-          name="title"
-          type="text"
-          class="update__title"
-          bind:value={updatedCheatSheetData.title}
-        />
+        <input name="title" type="text" class="update__title" bind:value={updatedNoteData.title} />
         <label for="title">title</label>
       </div>
       <div class="update__language-wrapper">
@@ -108,56 +97,59 @@
           name="language"
           type="text"
           class="update__language"
-          bind:value={updatedCheatSheetData.language}
+          bind:value={updatedNoteData.language}
         />
         <label for="language">language</label>
       </div>
-      <Checkbox title="Publish" bind:isChecked={updatedCheatSheetData.is_published} />
-      <button class={`button update__delete ${$isSafari ? '--safari' : ''}`} on:click={() => (isOpenedDeleteModal = true)}>♻</button
+      <Checkbox title="Publish" bind:isChecked={updatedNoteData.is_published} />
+      <button
+        class={`button update__delete ${$isSafari ? '--safari' : ''}`}
+        on:click={() => (isOpenedDeleteModal = true)}>♻</button
       >
     </div>
-    {#if updatedCheatSheetData.cards}
-      {#each updatedCheatSheetData.cards as card, index (card)}
+    {#if updatedNoteData.cards}
+      {#each updatedNoteData.cards as card, index (card)}
         <div class="update__edit-card-wrapper" animate:flip={{ duration: 250 }}>
           <input
             class="update__edit-card-title"
-            name={`${updatedCheatSheetData.id}_${index}_title`}
-            id={`${updatedCheatSheetData.id}_${index}_title`}
+            name={`${updatedNoteData.id}_${index}_title`}
+            id={`${updatedNoteData.id}_${index}_title`}
             bind:value={card.subtitle}
           />
-          <label for={`${updatedCheatSheetData.id}_${index}_title`}>subtitle</label>
-          <button class={`update__remove-card ${$isSafari ? '--safari' : ''}`} on:click={() => removeCheatSheetCard(index)}
-            >♻</button
+          <label for={`${updatedNoteData.id}_${index}_title`}>subtitle</label>
+          <button
+            class={`update__remove-card ${$isSafari ? '--safari' : ''}`}
+            on:click={() => removeNoteCard(index)}>♻</button
           >
           <div class="update__edit-card-divider"></div>
           <textarea
             class="update__edit-card-content"
-            name={`${updatedCheatSheetData.id}_${index}`}
-            id={`${updatedCheatSheetData.id}_${index}`}
+            name={`${updatedNoteData.id}_${index}`}
+            id={`${updatedNoteData.id}_${index}`}
             bind:value={card.content}
           />
-          <label class="update__edit-card-label" for={`${updatedCheatSheetData.id}_${index}`}
-            >cheat-sheet content</label
+          <label class="update__edit-card-label" for={`${updatedNoteData.id}_${index}`}
+            >note content</label
           >
-          {#if updatedCheatSheetData.cards}
+          {#if updatedNoteData.cards}
             {#if index > 0}
               <button
                 class="update__move-up-card arrow-up"
                 on:click={() =>
-                  (updatedCheatSheetData.cards = switchPlaces(
-                    updatedCheatSheetData.cards || [],
+                  (updatedNoteData.cards = switchPlaces(
+                    updatedNoteData.cards || [],
                     index,
                     index - 1
                   ))}>▲</button
               >
             {/if}
 
-            {#if index < updatedCheatSheetData.cards.length - 1}
+            {#if index < updatedNoteData.cards.length - 1}
               <button
                 class="update__move-down-card"
                 on:click={() =>
-                  (updatedCheatSheetData.cards = switchPlaces(
-                    updatedCheatSheetData.cards || [],
+                  (updatedNoteData.cards = switchPlaces(
+                    updatedNoteData.cards || [],
                     index,
                     index + 1
                   ))}>▼</button
@@ -168,9 +160,9 @@
       {/each}
     {/if}
 
-    <button class="button update__add" on:click={addCheatSheetCard}>+</button>
-    {#if JSON.stringify(initCheatSheetData) !== JSON.stringify(updatedCheatSheetData)}
-      <button class="button update__save" on:click={updateCheatSheet}>Save</button>
+    <button class="button update__add" on:click={addNoteCard}>+</button>
+    {#if JSON.stringify(initNoteData) !== JSON.stringify(updatedNoteData)}
+      <button class="button update__save" on:click={updateNote}>Save</button>
     {/if}
   {:else}
     <Loader />

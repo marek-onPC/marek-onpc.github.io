@@ -6,7 +6,7 @@ from pydantic import BaseModel
 Username = NewType("Username", str)
 Password = NewType("Password", str)
 HashedPassword = NewType("HashedPassword", str)
-CheatSheetID = NewType("CheatSheetID", str)
+NoteID = NewType("NoteID", str)
 LogID = NewType("LogID", str)
 
 
@@ -17,8 +17,9 @@ class AllowedGrandTypes(StrEnum):
 
 class EventTypes(StrEnum):
     LOGIN_OPERATION = "login_operation"
-    CHEAT_SHEET_OPERATION = "cheat_sheet_operation"
+    NOTE_OPERATION = "note_operation"
     # Deprecated
+    DEPRECATED__CS_OPERATION = "cheat_sheet_operation"
     DEPRECATED__LOGIN_OPERATION = "login_attempt"
 
 
@@ -64,23 +65,23 @@ class RefreshToken(BaseModel):
     iat: float
 
 
-class CheatSheetContent(BaseModel):
+class NoteContent(BaseModel):
     subtitle: str
     content: str
 
 
-class UnsavedCheatSheetSchema(BaseModel):
+class UnsavedNoteSchema(BaseModel):
     title: str
     language: Optional[str] = None
     is_published: bool = False
 
 
-class UpdateCheatSheetSchema(UnsavedCheatSheetSchema):
-    cards: Optional[list[CheatSheetContent]] = None
+class UpdateNoteSchema(UnsavedNoteSchema):
+    cards: Optional[list[NoteContent]] = None
 
 
-class CheatSheetSchema(UpdateCheatSheetSchema):
-    id: CheatSheetID
+class NoteSchema(UpdateNoteSchema):
+    id: NoteID
 
 
 class MongoInsert(BaseModel):

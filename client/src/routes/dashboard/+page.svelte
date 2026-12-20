@@ -1,35 +1,33 @@
 <script lang="ts">
   import { fetchClientGet } from '$lib/fetchClient';
   import { onMount } from 'svelte';
-  import type { CheatSheetWithContentType } from '../../types';
+  import type { NoteWithContentType } from '../../types';
   import { sessionToken } from '../../stores';
   import Card from '../../components/Card.svelte';
   import Loader from '../../components/Loader.svelte';
 
-  let cheatSheetsData: Array<CheatSheetWithContentType>;
+  let notesData: Array<NoteWithContentType>;
 
-  const loadCheatSheets = async () => {
+  const loadNotes = async () => {
     try {
-      const raw = await fetchClientGet('/cheat_sheets', $sessionToken.accessToken, {
+      const raw = await fetchClientGet('/notes', $sessionToken.accessToken, {
         is_published__list: [true, false]
       });
-      cheatSheetsData = raw.data as Array<CheatSheetWithContentType>;
+      notesData = raw.data as Array<NoteWithContentType>;
     } catch (e) {
       console.log(e);
     }
   };
 
   onMount(() => {
-    loadCheatSheets();
+    loadNotes();
   });
 </script>
 
 <div class="dashboard-list">
-  {#if cheatSheetsData}
-    {#each cheatSheetsData as card}
-      <a href={`/dashboard/cs-edit/${card.id}`}
-        ><Card cheatSheetData={card} showShowStatus={true} /></a
-      >
+  {#if notesData}
+    {#each notesData as card}
+      <a href={`/dashboard/notes/${card.id}`}><Card noteData={card} showShowStatus={true} /></a>
     {/each}
   {:else}
     <Loader />

@@ -6,18 +6,18 @@ import pytest
 from bson import ObjectId
 from mongomock import Collection
 
-from domain.cheat_sheet_domain import (
-    create_cheat_sheet,
-    delete_cheat_sheet,
-    get_cheat_sheet,
-    get_cheat_sheets,
-    patch_cheat_sheet,
+from domain.note_domain import (
+    create_note,
+    delete_note,
+    get_note,
+    get_notes,
+    patch_note,
 )
 from schemas import (
-    CheatSheetContent,
-    CheatSheetSchema,
-    UnsavedCheatSheetSchema,
-    UpdateCheatSheetSchema,
+    NoteContent,
+    NoteSchema,
+    UnsavedNoteSchema,
+    UpdateNoteSchema,
 )
 
 db_name = "DB_NAME"
@@ -53,54 +53,50 @@ def _clear_test_db() -> None:
 
 
 @pytest.mark.parametrize(
-    "expected_cheat_sheets",
+    "expected_notes",
     [
         [
-            CheatSheetSchema(
+            NoteSchema(
                 title="Second entry",
                 language="python",
                 is_published=True,
-                cards=[
-                    CheatSheetContent(subtitle="card_subtitle", content="card_content")
-                ],
+                cards=[NoteContent(subtitle="card_subtitle", content="card_content")],
                 id="62edd29215f7ccf1b7a44b87",
             ),
-            CheatSheetSchema(
+            NoteSchema(
                 title="First entry",
                 language="typescript",
                 is_published=False,
-                cards=[
-                    CheatSheetContent(subtitle="card_subtitle", content="card_content")
-                ],
+                cards=[NoteContent(subtitle="card_subtitle", content="card_content")],
                 id="62edd29215f7ccf1b7a44b86",
             ),
         ]
     ],
 )
-@mock.patch("domain.cheat_sheet_domain.db_client", mock_collection)
-def test_get_cheat_sheets(expected_cheat_sheets: List[CheatSheetSchema]) -> None:
-    result = get_cheat_sheets()
+@mock.patch("domain.note_domain.db_client", mock_collection)
+def test_get_notes(expected_notes: List[NoteSchema]) -> None:
+    result = get_notes()
 
-    assert result == expected_cheat_sheets
+    assert result == expected_notes
 
 
 @pytest.mark.parametrize(
-    "expected_cheat_sheet",
+    "expected_note",
     [
-        CheatSheetSchema(
+        NoteSchema(
             title="Second entry",
             language="python",
             is_published=True,
-            cards=[CheatSheetContent(subtitle="card_subtitle", content="card_content")],
+            cards=[NoteContent(subtitle="card_subtitle", content="card_content")],
             id="62edd29215f7ccf1b7a44b87",
         ),
     ],
 )
-@mock.patch("domain.cheat_sheet_domain.db_client", mock_collection)
-def test_get_cheat_sheet(expected_cheat_sheet: CheatSheetSchema) -> None:
-    result = get_cheat_sheet(expected_cheat_sheet.id)
+@mock.patch("domain.note_domain.db_client", mock_collection)
+def test_get_note(expected_note: NoteSchema) -> None:
+    result = get_note(expected_note.id)
 
-    assert result == expected_cheat_sheet
+    assert result == expected_note
 
 
 @pytest.mark.parametrize(
@@ -112,11 +108,11 @@ def test_get_cheat_sheet(expected_cheat_sheet: CheatSheetSchema) -> None:
         pytest.param(None, 2, "Second entry"),
     ],
 )
-@mock.patch("domain.cheat_sheet_domain.db_client", mock_collection)
-def test_get_cheat_sheets_with_filters(
+@mock.patch("domain.note_domain.db_client", mock_collection)
+def test_get_notes_with_filters(
     is_published_list, expected_count, expected_title
 ) -> None:
-    result = get_cheat_sheets(is_published__list=is_published_list)
+    result = get_notes(is_published__list=is_published_list)
 
     assert result is not None
     assert len(result) == expected_count
@@ -126,12 +122,8 @@ def test_get_cheat_sheets_with_filters(
 
 
 @pytest.mark.parametrize(
-    "cheat_sheet_to_add",
-    [
-        UnsavedCheatSheetSchema(
-            title="Third entry", language="typescript", is_published=False
-        )
-    ],
+    "note_to_add",
+    [UnsavedNoteSchema(title="Third entry", language="typescript", is_published=False)],
 )
 @pytest.mark.parametrize(
     "expected_result",
@@ -160,20 +152,20 @@ def test_get_cheat_sheets_with_filters(
         ]
     ],
 )
-@mock.patch("domain.cheat_sheet_domain.db_client", mock_collection)
-def test_create_cheat_sheet(
-    cheat_sheet_to_add: UnsavedCheatSheetSchema, expected_result: List[dict]
+@mock.patch("domain.note_domain.db_client", mock_collection)
+def test_create_note(
+    note_to_add: UnsavedNoteSchema, expected_result: List[dict]
 ) -> None:
-    result = create_cheat_sheet(cheat_sheet_to_add)
+    result = create_note(note_to_add)
     expected_result[2]["_id"] = ObjectId(result.id)
 
     cursor = mock_collection.find()
-    all_cheat_sheets = []
+    all_notes = []
 
     for sheet in cursor:
-        all_cheat_sheets.append(sheet)
+        all_notes.append(sheet)
 
-    assert all_cheat_sheets == expected_result
+    assert all_notes == expected_result
     _clear_test_db()
 
 
@@ -182,13 +174,11 @@ def test_create_cheat_sheet(
     [
         pytest.param(
             "62edd29215f7ccf1b7a44b86",
-            UpdateCheatSheetSchema(
+            UpdateNoteSchema(
                 title="Updated first entry",
                 language="svelte",
                 is_published=False,
-                cards=[
-                    CheatSheetContent(subtitle="card_subtitle", content="card_content")
-                ],
+                cards=[NoteContent(subtitle="card_subtitle", content="card_content")],
             ),
             {
                 "_id": ObjectId("62edd29215f7ccf1b7a44b86"),
@@ -207,17 +197,17 @@ def test_create_cheat_sheet(
         )
     ],
 )
-@mock.patch("domain.cheat_sheet_domain.db_client", mock_collection)
-def test_patch_cheat_sheet(
+@mock.patch("domain.note_domain.db_client", mock_collection)
+def test_patch_note(
     id_to_update: str,
-    update_content: UpdateCheatSheetSchema,
+    update_content: UpdateNoteSchema,
     before_update: dict,
     expected_result: dict,
 ) -> None:
     sheet = mock_collection.find_one({"_id": ObjectId(id_to_update)})
     assert sheet == before_update
 
-    result = patch_cheat_sheet(id_to_update, update_content)
+    result = patch_note(id_to_update, update_content)
     sheet = mock_collection.find_one({"_id": ObjectId(id_to_update)})
 
     assert result.acknowledged is True
@@ -231,13 +221,13 @@ def test_patch_cheat_sheet(
         "62edd29215f7ccf1b7a44b86",
     ],
 )
-@mock.patch("domain.cheat_sheet_domain.db_client", mock_collection)
-def test_delete_cheat_sheet(id_to_delete: str) -> None:
+@mock.patch("domain.note_domain.db_client", mock_collection)
+def test_delete_note(id_to_delete: str) -> None:
     # Ensure the record exists before deletion
     sheet = mock_collection.find_one({"_id": ObjectId(id_to_delete)})
     assert sheet is not None
 
-    result = delete_cheat_sheet(id_to_delete)
+    result = delete_note(id_to_delete)
 
     assert result.acknowledged is True
     # Verify it is gone from the mock collection
@@ -245,9 +235,9 @@ def test_delete_cheat_sheet(id_to_delete: str) -> None:
     _clear_test_db()
 
 
-@mock.patch("domain.cheat_sheet_domain.db_client", mock_collection)
-def test_get_cheat_sheet_returns_none_when_not_found():
-    """Ensure get_cheat_sheet returns None when the DB find_one operation returns None."""
-    result = get_cheat_sheet("62edd29215f7ccf1b7a44b99")
+@mock.patch("domain.note_domain.db_client", mock_collection)
+def test_get_note_returns_none_when_not_found():
+    """Ensure get_note returns None when the DB find_one operation returns None."""
+    result = get_note("62edd29215f7ccf1b7a44b99")
 
     assert result is None

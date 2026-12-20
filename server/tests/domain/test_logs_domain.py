@@ -17,7 +17,7 @@ def test_get_logs_returns_logs(mock_db_client):
     mock_db_client.find.return_value.sort.return_value = [
         {
             "_id": "2",
-            "event_type": "cheat_sheet_operation",
+            "event_type": "note_operation",
             "message": "Test log 2",
             "user": "user2",
             "context": {"key": "value2"},
@@ -25,7 +25,7 @@ def test_get_logs_returns_logs(mock_db_client):
         },
         {
             "_id": "1",
-            "event_type": "login_operation",
+            "event_type": "cheat_sheet_operation",
             "message": "Test log 1",
             "user": "user1",
             "context": {"key": "value1"},
@@ -41,7 +41,7 @@ def test_get_logs_returns_logs(mock_db_client):
     assert len(logs) == 2
     assert logs[0] == LogEntry(
         id=LogID("2"),
-        event_type=EventTypes.CHEAT_SHEET_OPERATION,
+        event_type=EventTypes.NOTE_OPERATION,
         message="Test log 2",
         user="user2",
         context={"key": "value2"},
@@ -49,7 +49,7 @@ def test_get_logs_returns_logs(mock_db_client):
     )
     assert logs[1] == LogEntry(
         id=LogID("1"),
-        event_type=EventTypes.LOGIN_OPERATION,
+        event_type=EventTypes.DEPRECATED__CS_OPERATION,
         message="Test log 1",
         user="user1",
         context={"key": "value1"},
