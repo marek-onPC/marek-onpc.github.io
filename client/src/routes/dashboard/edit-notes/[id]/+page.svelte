@@ -96,14 +96,18 @@
   };
 
   const syncCodeScroll = (event: Event) => {
-    const textarea = event.currentTarget;
-    const highlightedCode = textarea instanceof HTMLTextAreaElement
-      ? textarea.previousElementSibling
-      : null;
+    const editor = event.currentTarget;
+    const highlightedCode =
+      editor instanceof HTMLTextAreaElement || editor instanceof HTMLInputElement
+        ? editor.previousElementSibling
+        : null;
 
-    if (textarea instanceof HTMLTextAreaElement && highlightedCode instanceof HTMLElement) {
-      highlightedCode.scrollTop = textarea.scrollTop;
-      highlightedCode.scrollLeft = textarea.scrollLeft;
+    if (
+      (editor instanceof HTMLTextAreaElement || editor instanceof HTMLInputElement) &&
+      highlightedCode instanceof HTMLElement
+    ) {
+      highlightedCode.scrollTop = editor.scrollTop;
+      highlightedCode.scrollLeft = editor.scrollLeft;
     }
   };
 
@@ -144,18 +148,63 @@
     {#if updatedNoteData.cards}
       {#each updatedNoteData.cards as card, index (card)}
         <div class="update__edit-card-wrapper" animate:flip={{ duration: 250 }}>
-          <input
-            class="update__edit-card-title"
-            name={`${updatedNoteData.id}_${index}_title`}
-            id={`${updatedNoteData.id}_${index}_title`}
-            bind:value={card.subtitle}
-          />
-          <label for={`${updatedNoteData.id}_${index}_title`}>subtitle</label>
-          <button
-            class={`update__remove-card ${$isSafari ? '--safari' : ''}`}
-            on:click={() => removeNoteCard(index)}>♻</button
-          >
-          <div class="update__edit-card-divider"></div>
+          <div class="update__edit-card-title-editor">
+            <pre class="language-markdown" aria-hidden="true"><code
+                class="language-markdown"
+                >{@html Prism.highlight(
+                  card.subtitle,
+                  Prism.languages.markdown,
+                  'markdown'
+                )}</code
+              ></pre>
+            <input
+              class="update__edit-card-title"
+              placeholder="Card title (Markdown)"
+              name={`${updatedNoteData.id}_${index}_title`}
+              id={`${updatedNoteData.id}_${index}_title`}
+              bind:value={card.subtitle}
+              spellcheck="false"
+              on:scroll={syncCodeScroll}
+            />
+          </div>
+          <div class="update__card-actions">
+            {#if index > 0}
+              <button
+                class="update__move-up-card"
+                aria-label="Move card up"
+                title="Move card up"
+                on:click={() =>
+                  (updatedNoteData.cards = switchPlaces(
+                    updatedNoteData.cards || [],
+                    index,
+                    index - 1
+                  ))}>▲</button
+              >
+            {/if}
+            {#if index < updatedNoteData.cards.length - 1}
+              <button
+                class="update__move-down-card"
+                aria-label="Move card down"
+                title="Move card down"
+                on:click={() =>
+                  (updatedNoteData.cards = switchPlaces(
+                    updatedNoteData.cards || [],
+                    index,
+                    index + 1
+                  ))}>▼</button
+              >
+            {/if}
+            <button
+              class="update__remove-card"
+              aria-label="Remove card"
+              title="Remove card"
+              on:click={() => removeNoteCard(index)}
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M2 4h12M6 4V2.5h4V4m2 0-.7 9H4.7L4 4m2.5 2v5m3-5v5" />
+              </svg>
+            </button>
+          </div>
           <div class="update__edit-card-editor">
             <pre class={`language-${getCodeLanguage()}`} aria-hidden="true"><code
                 class={`language-${getCodeLanguage()}`}
@@ -167,6 +216,7 @@
               ></pre>
             <textarea
               class="update__edit-card-content"
+              placeholder="Write the card content here..."
               name={`${updatedNoteData.id}_${index}`}
               id={`${updatedNoteData.id}_${index}`}
               bind:value={card.content}
@@ -174,35 +224,6 @@
               on:scroll={syncCodeScroll}
             />
           </div>
-
-          <label class="update__edit-card-label" for={`${updatedNoteData.id}_${index}`}
-            >note content</label
-          >
-          {#if updatedNoteData.cards}
-            {#if index > 0}
-              <button
-                class="update__move-up-card arrow-up"
-                on:click={() =>
-                  (updatedNoteData.cards = switchPlaces(
-                    updatedNoteData.cards || [],
-                    index,
-                    index - 1
-                  ))}>▲</button
-              >
-            {/if}
-
-            {#if index < updatedNoteData.cards.length - 1}
-              <button
-                class="update__move-down-card"
-                on:click={() =>
-                  (updatedNoteData.cards = switchPlaces(
-                    updatedNoteData.cards || [],
-                    index,
-                    index + 1
-                  ))}>▼</button
-              >
-            {/if}
-          {/if}
         </div>
       {/each}
     {/if}
@@ -281,30 +302,61 @@
       }
     }
 
-    &__edit-card-title {
-      font-weight: 600;
-      text-align: center;
-      padding: 25px 35px 10px 35px;
-      border-radius: 5px;
-      border: 2px solid #fff;
-      transition: 0.25s ease-in-out;
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
+    &__edit-card-title::placeholder,
+    &__edit-card-content::placeholder {
+      color: #aeb8c2;
+      opacity: 0.7;
+      -webkit-text-fill-color: #aeb8c2;
     }
 
-    &__edit-card-divider {
-      height: 32px;
-      background-color: #fff;
+    &__edit-card-title-editor {
+      position: relative;
       transition: 0.25s ease-in-out;
-      border: 2px solid #fff;
-      border-bottom: none;
-      margin: -1px 0px -1px 0px;
+
+      pre {
+        width: 100%;
+        height: auto;
+        min-height: 61px;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 23px 15px 15px 15px;
+        font-size: 15px;
+
+        code {
+          font-size: 15px;
+        }
+      }
+    }
+
+    &__edit-card-title {
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      width: 100%;
+      margin: 0;
+      padding: 23px 15px 15px 15px;
+      border: 0;
+      border-radius: inherit;
+      outline: none;
+      background: transparent;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      caret-color: #ccc;
+      overflow: auto;
+      font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+      font-size: 15px;
+      font-weight: normal;
+      line-height: 1.5;
+      text-align: left;
+      white-space: pre;
+      word-spacing: normal;
+      word-break: normal;
+      overflow-wrap: normal;
     }
 
     &__edit-card-editor {
       position: relative;
       min-height: 75px;
-      border: 2px solid #fff;
       border-top: none;
       border-radius: 0 0 5px 5px;
       transition: 0.25s ease-in-out;
@@ -316,6 +368,7 @@
         max-height: 350px;
         box-sizing: border-box;
         margin: 0;
+        transition: 0.25s ease-in-out;
       }
     }
 
@@ -353,55 +406,62 @@
       left: 7.5px !important;
     }
 
-    &__remove-card {
+    &__card-actions {
       position: absolute;
-      top: 0;
-      left: 0;
-      color: #fff;
-      background-color: rgb(165, 2, 2);
-      height: 32px !important;
-      width: 24px;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 22px;
-      padding: 0px 0px 0px 0px;
-      border-top-left-radius: 5px;
-      border-bottom-right-radius: 5px;
-      transition: 0.25s ease-in-out;
-      cursor: pointer;
-      border-width: 0px;
-
-      &.--safari {
-        font-size: 24px;
-        padding: 0px 0px 5px 0px;
-      }
-    }
-
-    &__move-up-card,
-    &__move-down-card {
-      position: absolute;
+      z-index: 2;
       top: 0;
       right: 0;
-      color: #fff;
-      background-color: #42b883;
-      height: 23px !important;
-      width: 23px;
-      font-weight: 800;
-      line-height: 22px;
-      padding: 0px 5px;
-      transition: 0.25s ease-in-out;
-      cursor: pointer;
-      border-width: 0px;
+      display: flex;
+      gap: 2px;
+      background-color: #2d2d2d;
     }
 
-    &__move-up-card {
-      &.arrow-up {
-        border-top-right-radius: 5px;
+    &__remove-card,
+    &__move-up-card,
+    &__move-down-card {
+      display: inline-flex;
+      position: static;
+      flex: 0 0 23px;
+      align-items: center;
+      justify-content: center;
+      height: 23px !important;
+      width: 23px;
+      padding: 0;
+      border: 0;
+      color: #ccc;
+      background: transparent;
+      line-height: 1;
+      transition: 0.25s ease-in-out;
+      cursor: pointer;
+
+      &:hover {
+        color: #fff;
+        background-color: rgba(66, 184, 131, 0.2);
+      }
+
+      &:focus-visible {
+        outline: 2px solid #42b883;
+        outline-offset: 1px;
       }
     }
 
-    &__move-down-card {
-      top: 28px;
+    &__remove-card {
+      color: #d98585;
+
+      svg {
+        width: 14px;
+        height: 14px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      &:hover {
+        color: #fff;
+        background-color: rgb(165, 2, 2);
+      }
     }
 
     &__title-wrapper,
@@ -446,6 +506,7 @@
 
     &__edit-card-wrapper {
       flex-direction: column;
+      margin-bottom: 35px;
 
       label {
         top: 5px;
@@ -463,45 +524,10 @@
           left: 5px !important;
         }
 
-        .update__remove-card {
-          top: 2px;
-          left: 2px;
-          height: 16px !important;
-          width: 18px;
-          font-weight: 800;
-          line-height: 16px;
-          font-size: 12px;
-          border-top-left-radius: 3px;
-          border-bottom-right-radius: 3px;
-        }
-
-        .update__edit-card-title {
-          padding: 20px 35px 10px 10px;
-          outline: none;
-          border: 2px solid #42b883;
-        }
-
-        .update__edit-card-title {
-          border-bottom: 1px solid #42b883;
-        }
-
-        .update__edit-card-divider {
-          height: 20px;
-          border: 2px solid #42b883;
-          border-top: 2px solid #42b883;
-          border-bottom: none;
-        }
-
         .update__edit-card-editor {
-          border-color: #42b883;
-
           pre {
             min-height: 300px;
           }
-        }
-
-        .update__move-down-card {
-          top: 23px;
         }
       }
     }
