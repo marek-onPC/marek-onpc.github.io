@@ -11,11 +11,33 @@
   import { switchPlaces } from '$lib/arrays';
   import { flip } from 'svelte/animate';
 
+  // Prism
+  import '../[id]/prism.css';
+  import Prism from 'prismjs';
+  import 'prismjs/components/prism-markup.js';
+  import 'prismjs/components/prism-markdown.js';
+  import 'prismjs/components/prism-python.js';
+  import 'prismjs/components/prism-javascript.js';
+  import 'prismjs/components/prism-jsx.js';
+  import 'prismjs/components/prism-typescript.js';
+  import 'prismjs/components/prism-tsx.js';
+  import 'prismjs/components/prism-swift.js';
+  import 'prismjs/components/prism-css.js';
+  import 'prismjs/components/prism-scss.js';
+  import 'prismjs/components/prism-go.js';
+  import 'prismjs/components/prism-java.js';
+  import 'prism-svelte';
+
   const noteId = $page.params.id;
   let isOpenedDeleteModal: boolean = false;
   let isDeleted: boolean = false;
   let initNoteData: NoteWithContentType;
   let updatedNoteData: NoteWithContentType;
+
+  const getCodeLanguage = () => {
+    const language = updatedNoteData.language;
+    return language && Prism.languages[language] ? language : 'markup';
+  };
 
   const loadNote = async () => {
     try {
@@ -73,6 +95,18 @@
     }
   };
 
+  const syncCodeScroll = (event: Event) => {
+    const textarea = event.currentTarget;
+    const highlightedCode = textarea instanceof HTMLTextAreaElement
+      ? textarea.previousElementSibling
+      : null;
+
+    if (textarea instanceof HTMLTextAreaElement && highlightedCode instanceof HTMLElement) {
+      highlightedCode.scrollTop = textarea.scrollTop;
+      highlightedCode.scrollLeft = textarea.scrollLeft;
+    }
+  };
+
   onMount(() => {
     loadNote();
   });
@@ -122,12 +156,25 @@
             on:click={() => removeNoteCard(index)}>♻</button
           >
           <div class="update__edit-card-divider"></div>
-          <textarea
-            class="update__edit-card-content"
-            name={`${updatedNoteData.id}_${index}`}
-            id={`${updatedNoteData.id}_${index}`}
-            bind:value={card.content}
-          />
+          <div class="update__edit-card-editor">
+            <pre class={`language-${getCodeLanguage()}`} aria-hidden="true"><code
+                class={`language-${getCodeLanguage()}`}
+                >{@html Prism.highlight(
+                  card.content,
+                  Prism.languages[getCodeLanguage()],
+                  getCodeLanguage()
+                )}</code
+              ></pre>
+            <textarea
+              class="update__edit-card-content"
+              name={`${updatedNoteData.id}_${index}`}
+              id={`${updatedNoteData.id}_${index}`}
+              bind:value={card.content}
+              spellcheck="false"
+              on:scroll={syncCodeScroll}
+            />
+          </div>
+
           <label class="update__edit-card-label" for={`${updatedNoteData.id}_${index}`}
             >note content</label
           >
@@ -254,19 +301,51 @@
       margin: -1px 0px -1px 0px;
     }
 
-    &__edit-card-content {
+    &__edit-card-editor {
+      position: relative;
       min-height: 75px;
-      padding: 10px;
-      border-radius: 5px;
       border: 2px solid #fff;
-      border-top: #fff;
+      border-top: none;
+      border-radius: 0 0 5px 5px;
       transition: 0.25s ease-in-out;
-      margin: 0 0 5px 0;
+
+      pre {
+        width: 100%;
+        height: auto;
+        min-height: 75px;
+        max-height: 350px;
+        box-sizing: border-box;
+        margin: 0;
+      }
+    }
+
+    &__edit-card-content {
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      width: 100%;
+      margin: 0;
+      padding: 1em;
+      border: 0;
+      border-radius: inherit;
+      outline: none;
+      background: transparent;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      caret-color: #ccc;
+      resize: none;
+      overflow: auto;
       scrollbar-width: thin;
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
-      font-family: 'Courier New', monospace;
-      font-weight: 600;
+      font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+      font-size: 12px;
+      font-weight: normal;
+      line-height: 1.5;
+      text-align: left;
+      white-space: pre;
+      word-spacing: normal;
+      word-break: normal;
+      overflow-wrap: normal;
+      tab-size: 4;
     }
 
     &__edit-card-label {
@@ -396,7 +475,6 @@
           border-bottom-right-radius: 3px;
         }
 
-        .update__edit-card-content,
         .update__edit-card-title {
           padding: 20px 35px 10px 10px;
           outline: none;
@@ -414,10 +492,12 @@
           border-bottom: none;
         }
 
-        .update__edit-card-content {
-          padding: 10px 10px 10px;
-          min-height: 300px;
-          border-top: none;
+        .update__edit-card-editor {
+          border-color: #42b883;
+
+          pre {
+            min-height: 300px;
+          }
         }
 
         .update__move-down-card {
