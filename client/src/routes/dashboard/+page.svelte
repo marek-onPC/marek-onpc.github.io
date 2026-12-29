@@ -27,7 +27,7 @@
 <div class="dashboard-list">
   {#if notesData}
     {#each notesData as card}
-      <a href={`/dashboard/notes/${card.id}`}><Card noteData={card} showShowStatus={true} /></a>
+      <a href={`/dashboard/edit-notes/${card.id}`}><Card noteData={card} showShowStatus={true} /></a>
     {/each}
   {:else}
     <Loader />

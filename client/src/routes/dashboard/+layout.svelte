@@ -22,7 +22,7 @@
         title: 'New note',
         is_published: false
       });
-      goto(`/dashboard/notes/${newNoteID.id}`);
+      goto(`/dashboard/edit-notes/${newNoteID.id}`);
     } catch (error) {
       isLoadingNewNote = false;
       isError = true;
