@@ -115,7 +115,7 @@
   .dashboard {
     display: flex;
     flex-direction: column;
-    width: calc(100% - 10px);
+    width: calc(100% - 20px);
     max-width: 1440px;
     padding: 10px;
     margin: 0 auto;
