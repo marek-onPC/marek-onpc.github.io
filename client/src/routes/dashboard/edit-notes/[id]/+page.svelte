@@ -142,24 +142,19 @@
       <Checkbox title="Publish" bind:isChecked={updatedNoteData.is_published} />
       <button
         class={`button update__delete ${$isSafari ? '--safari' : ''}`}
-        on:click={() => (isOpenedDeleteModal = true)}>
-                      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                <path d="M2 4h12M6 4V2.5h4V4m2 0-.7 9H4.7L4 4m2.5 2v5m3-5v5" />
-              </svg>
-      </button
+        on:click={() => (isOpenedDeleteModal = true)}
       >
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M2 4h12M6 4V2.5h4V4m2 0-.7 9H4.7L4 4m2.5 2v5m3-5v5" />
+        </svg>
+      </button>
     </div>
     {#if updatedNoteData.cards}
       {#each updatedNoteData.cards as card, index (card)}
         <div class="update__edit-card-wrapper" animate:flip={{ duration: 250 }}>
           <div class="update__edit-card-title-editor">
-            <pre class="language-markdown" aria-hidden="true"><code
-                class="language-markdown"
-                >{@html Prism.highlight(
-                  card.subtitle,
-                  Prism.languages.markdown,
-                  'markdown'
-                )}</code
+            <pre class="language-markdown" aria-hidden="true"><code class="language-markdown"
+                >{@html Prism.highlight(card.subtitle, Prism.languages.markdown, 'markdown')}</code
               ></pre>
             <input
               class="update__edit-card-title"
@@ -485,25 +480,27 @@
       position: relative;
 
       label {
-            position: absolute;
-            top: 2.5px;
-            left: 7.5px;
-            font-size: 12px;
-            color: #35495e;
-            transition: 0.25s ease-in-out;
-            opacity: 0.5;  }
+        position: absolute;
+        top: 2.5px;
+        left: 7.5px;
+        font-size: 12px;
+        color: #35495e;
+        transition: 0.25s ease-in-out;
+        opacity: 0.5;
+      }
 
       &:focus-within {
         &::after {
-          width: calc(100% - 10px)
+          width: calc(100% - 10px);
         }
 
         label {
-              top: 2px;
-              left: 5px;
-              font-size: 10px;
-              color: #42b883;
-              opacity: 1;    }
+          top: 2px;
+          left: 5px;
+          font-size: 10px;
+          color: #42b883;
+          opacity: 1;
+        }
       }
 
       &::after {
@@ -518,7 +515,6 @@
         transition: 0.15s ease-in-out;
       }
     }
-
 
     &__language-wrapper {
       label {
