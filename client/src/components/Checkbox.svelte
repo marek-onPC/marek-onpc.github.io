@@ -18,15 +18,15 @@
     padding: 7.5px;
     cursor: pointer;
     width: 60px;
-    height: 45px;
+    height: 41px;
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
     background-color: #42b883;
     transition: 0.25s ease-in-out;
-    border-radius: 5px;
-    margin-left: 15px;
+    border-radius: 2px;
+    margin-left: 10px;
 
     p {
       font-size: 12px;

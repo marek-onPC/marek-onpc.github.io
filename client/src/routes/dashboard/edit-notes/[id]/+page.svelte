@@ -142,7 +142,11 @@
       <Checkbox title="Publish" bind:isChecked={updatedNoteData.is_published} />
       <button
         class={`button update__delete ${$isSafari ? '--safari' : ''}`}
-        on:click={() => (isOpenedDeleteModal = true)}>♻</button
+        on:click={() => (isOpenedDeleteModal = true)}>
+                      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M2 4h12M6 4V2.5h4V4m2 0-.7 9H4.7L4 4m2.5 2v5m3-5v5" />
+              </svg>
+      </button
       >
     </div>
     {#if updatedNoteData.cards}
@@ -256,16 +260,14 @@
       font-size: 18px;
       font-weight: 600;
       text-align: center;
-      padding: 25px 10px 10px 10px;
-      margin: 0px 10px 35px 0px;
-      border: none;
-      border-radius: 5px;
-      border: 2px solid #fff;
+      padding: 25px 10px 10px;
+      margin: 0 10px 35px 0;
+      border: 0;
+      border-radius: 2px;
       transition: 0.25s ease-in-out;
 
       &:focus {
         outline: none;
-        border: 2px solid #42b883;
       }
     }
 
@@ -281,16 +283,27 @@
     &__delete {
       color: #fff;
       background-color: rgb(165, 2, 2);
-      height: 60px !important;
-      width: 65px;
+      height: 56px !important;
+      width: 74px;
       font-weight: 800;
       font-size: 24px;
       line-height: 22px;
       transition: 0.25s ease-in-out;
       cursor: pointer;
       border-width: 0px;
-      border-radius: 5px;
-      margin-left: 15px;
+      border-radius: 2px;
+      margin-left: 20px;
+      padding: 7.5px;
+
+      svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
 
       &:hover {
         background-color: rgb(107, 9, 9);
@@ -472,34 +485,58 @@
       position: relative;
 
       label {
-        position: absolute;
-        top: 2.5px;
-        left: 7.5px;
-        font-size: 16px;
-        color: #35495e;
-        transition: 0.25s ease-in-out;
-        opacity: 0.5;
-      }
+            position: absolute;
+            top: 2.5px;
+            left: 7.5px;
+            font-size: 12px;
+            color: #35495e;
+            transition: 0.25s ease-in-out;
+            opacity: 0.5;  }
 
       &:focus-within {
-        label {
-          top: 0px;
-          left: 5px;
-          font-size: 12px;
-          color: #42b883;
-          opacity: 1;
+        &::after {
+          width: calc(100% - 10px)
         }
+
+        label {
+              top: 2px;
+              left: 5px;
+              font-size: 10px;
+              color: #42b883;
+              opacity: 1;    }
+      }
+
+      &::after {
+        position: absolute;
+        bottom: 35px;
+        left: 0;
+        display: block;
+        width: 0;
+        height: 3px;
+        background-color: #42b883;
+        content: '';
+        transition: 0.15s ease-in-out;
       }
     }
+
 
     &__language-wrapper {
       label {
         left: 17.5px;
       }
 
+      &::after {
+        left: 10px;
+      }
+
       &:focus-within {
         label {
           left: 15px;
+        }
+
+        &::after {
+          width: calc(100% - 20px);
+          left: 10px;
         }
       }
     }
