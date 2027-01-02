@@ -2,7 +2,7 @@ import { getTokenFromMemory } from '$lib/memory';
 import { writable, readable } from 'svelte/store';
 import type { AuthToken } from './types';
 
-let sessionTokenFromMemory = getTokenFromMemory();
+const sessionTokenFromMemory = getTokenFromMemory();
 
 export const sessionToken = writable<AuthToken>(sessionTokenFromMemory);
 

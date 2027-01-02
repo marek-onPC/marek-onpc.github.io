@@ -1,4 +1,6 @@
-import { fetchClientGet, fetchClientPostWithoutToken } from '../helpers/fetchClient';
+import { describe, it, expect, beforeEach } from 'vitest';
+
+import { fetchClientGet, fetchClientPostWithoutToken } from '../lib/fetchClient';
 import { DUMMY_TOKEN, DUMMY_USER } from '../setupTests';
 import { server } from '../mocks/server';
 import { authorizedCallHandler } from '../mocks/handlers';
