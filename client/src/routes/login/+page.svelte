@@ -157,7 +157,7 @@
     }
 
     &__error {
-      border-radius: 5px;
+      border-radius: 2px;
       margin-top: 50px;
       padding: 0px 20px;
       background-color: rgb(253, 237, 237);

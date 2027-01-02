@@ -46,7 +46,7 @@
       box-sizing: border-box;
       background-color: white;
       border: 2px solid #42b883;
-      border-radius: 5px;
+      border-radius: 2px;
 
       pre {
         min-height: calc(100% - 200px) !important;

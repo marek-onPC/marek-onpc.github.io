@@ -35,7 +35,7 @@
     background-color: #fff;
     padding: 15px;
     margin: 0 10px 20px 10px;
-    border-radius: 5px;
+    border-radius: 2px;
     border: 2px solid #fff;
     transition: 0.25s ease-in-out;
     position: relative;

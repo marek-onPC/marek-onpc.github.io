@@ -96,7 +96,7 @@
       width: 100%;
       background-color: #fff;
       border: 2px solid #fff;
-      border-radius: 5px;
+      border-radius: 2px;
       padding: 15px;
       margin-top: 1rem;
       box-sizing: border-box;

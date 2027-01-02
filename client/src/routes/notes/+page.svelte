@@ -104,7 +104,7 @@
       color: #fff;
       font-size: 18px;
       font-weight: 400;
-      border-radius: 5px;
+      border-radius: 2px;
       position: absolute;
       bottom: 25px;
       left: 10px;

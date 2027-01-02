@@ -58,7 +58,7 @@
       z-index: 2;
       background-color: #fff;
       padding: 25px;
-      border-radius: 5px;
+      border-radius: 2px;
 
       @media screen and (max-width: 500px) {
         top: 0px;
